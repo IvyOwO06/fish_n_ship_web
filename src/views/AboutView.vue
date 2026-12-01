@@ -21,7 +21,7 @@
                 <div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Finn</h3><p class="card-text text-secondary mb-0">Backend developer</p></div></article></div>
                 <div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Simone</h3><p class="card-text text-secondary mb-0">Jack of all trades</p></div></article></div>
                 <div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Jasmin</h3><p class="card-text text-secondary mb-0">Arduino developer</p></div></article></div>
-                <div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Yana</h3><p class="card-text text-secondary mb-0">Arduino developer</p></div></article></div>
+                <div class="col"><article class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Yana</h3><p class="card-text text-secondary mb-0">Arduino and MQTT developer</p></div></article></div>
             </div>
         </section>
 

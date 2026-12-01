@@ -28,17 +28,47 @@ const totalPrice = computed(() =>
 </script>
 
 <template>
-    <main class="container py-4">
-        <CartCard v-for="item in cart" :key="item.id" :name="item.name" :price="item.price" :quantity="item.quantity" />
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <section class="col-12 col-lg-9 col-xl-8">
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
+                    <div>
+                        <p class="text-primary fw-semibold text-uppercase mb-1">Your selection</p>
+                        <h1 class="h2 fw-bold mb-0">Shopping cart</h1>
+                    </div>
+                    <span class="badge rounded-pill text-bg-primary">{{ cart.length }} {{ cart.length === 1 ? 'item' : 'items' }}</span>
+                </div>
 
-        <p class="fs-4 fw-bold text-end">Total: €{{ totalPrice.toFixed(2) }}</p>
-        <div v-if="cart.length > 0" class="d-flex flex-wrap justify-content-end gap-2">
-            <button class="btn btn-outline-danger" @click="emptyCart">
-                Empty Cart
-            </button>
-            <button v-if="loggedIn" class="btn btn-outline-primary" @click="placeOrder">
-                Place Order
-            </button>
+                <template v-if="cart.length > 0">
+                    <CartCard v-for="item in cart" :key="item.id" :name="item.name" :price="item.price" :quantity="item.quantity" />
+
+                    <div class="card border-0 bg-light mt-4">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-secondary">Total</span>
+                                <strong class="fs-3 text-primary">€{{ totalPrice.toFixed(2) }}</strong>
+                            </div>
+                            <div class="d-flex flex-wrap justify-content-end gap-2">
+                                <button class="btn btn-outline-danger" @click="emptyCart">
+                                    Empty Cart
+                                </button>
+                                <button v-if="loggedIn" class="btn btn-primary" @click="placeOrder">
+                                    Place Order
+                                </button>
+                                <div v-else class="alert alert-primary d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 mb-0" role="status">
+                                    <span>Log in to place your order.</span>
+                                    <RouterLink class="btn btn-sm btn-outline-primary" to="/login">Log in</RouterLink>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <div v-else class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-3" role="status">
+                    <span>Your cart is empty.</span>
+                    <RouterLink class="btn btn-primary" to="/">Browse fish</RouterLink>
+                </div>
+            </section>
         </div>
     </main>
 </template>
