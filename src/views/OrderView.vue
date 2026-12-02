@@ -7,7 +7,7 @@ const fishes = ref([])
 const { addToCart } = useCart()
 
 onMounted(async () => {
-    const response = await fetch('/items.json')
+    const response = await fetch('http://localhost/FishNShip-h3/api/fish')
 
     if (!response.ok) {
         throw new Error(`Could not load fish: ${response.status}`)
@@ -22,6 +22,7 @@ onMounted(async () => {
     <main class="container py-4">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             <OrderCard v-for="fish in fishes" :key="fish.id" :id="fish.id" :name="fish.name" :price="fish.price"
+                :sold-out="fish.soldOut"
                 @add-to-cart="addToCart" />
         </div>
     </main>

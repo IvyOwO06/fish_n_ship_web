@@ -24,6 +24,7 @@ body {
 }
 
 .auth-page {
+  width: 100%;
   max-width: 520px;
 }
 
@@ -36,4 +37,8 @@ body {
 .auth-card .form-control:focus {
   border-color: #086eb6;
   box-shadow: 0 0 0 .25rem rgb(8 110 182 / 18%);
+}
+
+#warningText {
+  overflow-wrap: anywhere;
 }
