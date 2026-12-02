@@ -3,7 +3,13 @@ import { ref } from 'vue'
 function loadCart() {
   try {
     const storedCart = JSON.parse(localStorage.getItem('cart') || '[]')
-    return Array.isArray(storedCart) ? storedCart : []
+    return Array.isArray(storedCart)
+      ? storedCart.map((item) => ({
+          ...item,
+          price: Number(item.price),
+          quantity: Number(item.quantity) || 1,
+        }))
+      : []
   } catch {
     return []
   }
@@ -23,6 +29,7 @@ function addToCart(fish) {
   } else {
     cart.value.push({
       ...fish,
+      price: Number(fish.price),
       quantity: 1,
     })
   }

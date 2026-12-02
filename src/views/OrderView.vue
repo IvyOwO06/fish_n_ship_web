@@ -14,7 +14,10 @@ onMounted(async () => {
     }
 
     const data = await response.json()
-    fishes.value = data.fish
+    fishes.value = data.fish.map((fish) => ({
+        ...fish,
+        price: Number(fish.price),
+    }))
 })
 </script>
 

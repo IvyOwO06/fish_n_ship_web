@@ -7,17 +7,35 @@ import { useAuth } from '@/composables/useAuth'
 
 const router = useRouter()
 const { cart, clearCart } = useCart()
-const { loggedIn } = useAuth()
+const { loggedIn, user } = useAuth()
 
 function emptyCart() {
     clearCart()
     router.push('/')
 }
 
-function placeOrder() {
-    console.log("Order placed", cart.value)
-    clearCart()
-    router.push('/')
+async function placeOrder() {
+    const userId = user.value?.userId
+    if (!userId) {
+        console.error('Cannot place the order: the logged-in user has no user ID.')
+        return
+    }
+
+    const response = await fetch('http://localhost/FishNShip-h3/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            userId,
+            fishes: cart.value,
+        }),
+    })
+    const result = await response.json()
+    console.log(result)
+
+    if (result.success == true) {
+        emptyCart()
+        router.push('/')
+    }
 }
 
 const totalPrice = computed(() =>
@@ -36,11 +54,13 @@ const totalPrice = computed(() =>
                         <p class="text-primary fw-semibold text-uppercase mb-1">Your selection</p>
                         <h1 class="h2 fw-bold mb-0">Shopping cart</h1>
                     </div>
-                    <span class="badge rounded-pill text-bg-primary">{{ cart.length }} {{ cart.length === 1 ? 'item' : 'items' }}</span>
+                    <span class="badge rounded-pill text-bg-primary">{{ cart.length }} {{ cart.length === 1 ? 'item' :
+                        'items' }}</span>
                 </div>
 
                 <template v-if="cart.length > 0">
-                    <CartCard v-for="item in cart" :key="item.id" :name="item.name" :price="item.price" :quantity="item.quantity" />
+                    <CartCard v-for="item in cart" :key="item.id" :name="item.name" :price="item.price"
+                        :quantity="item.quantity" />
 
                     <div class="card border-0 bg-light mt-4">
                         <div class="card-body p-4">
@@ -55,7 +75,9 @@ const totalPrice = computed(() =>
                                 <button v-if="loggedIn" class="btn btn-primary" @click="placeOrder">
                                     Place Order
                                 </button>
-                                <div v-else class="alert alert-primary d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 mb-0" role="status">
+                                <div v-else
+                                    class="alert alert-primary d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 mb-0"
+                                    role="status">
                                     <span>Log in to place your order.</span>
                                     <RouterLink class="btn btn-sm btn-outline-primary" to="/login">Log in</RouterLink>
                                 </div>
@@ -64,7 +86,9 @@ const totalPrice = computed(() =>
                     </div>
                 </template>
 
-                <div v-else class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-3" role="status">
+                <div v-else
+                    class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-3"
+                    role="status">
                     <span>Your cart is empty.</span>
                     <RouterLink class="btn btn-primary" to="/">Browse fish</RouterLink>
                 </div>
