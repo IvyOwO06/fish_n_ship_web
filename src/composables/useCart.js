@@ -16,6 +16,9 @@ function loadCart() {
 }
 
 const cart = ref(loadCart())
+const cartOpen = ref(false)
+const cartNotice = ref('')
+let noticeTimer
 
 function saveCart() {
   localStorage.setItem('cart', JSON.stringify(cart.value))
@@ -35,6 +38,11 @@ function addToCart(fish) {
   }
 
   saveCart()
+  cartNotice.value = `${fish.name} added to cart`
+  clearTimeout(noticeTimer)
+  noticeTimer = setTimeout(() => {
+    cartNotice.value = ''
+  }, 2800)
 }
 
 function clearCart() {
@@ -42,6 +50,10 @@ function clearCart() {
   localStorage.removeItem('cart')
 }
 
+function closeCart() {
+  cartOpen.value = false
+}
+
 export function useCart() {
-  return { cart, addToCart, clearCart }
+  return { cart, cartOpen, cartNotice, addToCart, clearCart, closeCart }
 }

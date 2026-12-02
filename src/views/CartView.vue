@@ -4,10 +4,12 @@ import { useRouter } from 'vue-router'
 import CartCard from '@/components/CartCard.vue'
 import { useCart } from '@/composables/useCart'
 import { useAuth } from '@/composables/useAuth'
+import { useLocale } from '@/composables/useLocale'
 
 const router = useRouter()
 const { cart, clearCart } = useCart()
 const { loggedIn, user } = useAuth()
+const { t, formatPrice } = useLocale()
 
 function emptyCart() {
     clearCart()
@@ -51,11 +53,10 @@ const totalPrice = computed(() =>
             <section class="col-12 col-lg-9 col-xl-8">
                 <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-4">
                     <div>
-                        <p class="text-primary fw-semibold text-uppercase mb-1">Your selection</p>
-                        <h1 class="h2 fw-bold mb-0">Shopping cart</h1>
+                        <p class="text-primary fw-semibold text-uppercase mb-1">{{ t('selection') }}</p>
+                        <h1 class="h2 fw-bold mb-0">{{ t('shoppingCart') }}</h1>
                     </div>
-                    <span class="badge rounded-pill text-bg-primary">{{ cart.length }} {{ cart.length === 1 ? 'item' :
-                        'items' }}</span>
+                    <span class="badge rounded-pill text-bg-primary">{{ cart.length }} {{ cart.length === 1 ? t('item') : t('items') }}</span>
                 </div>
 
                 <template v-if="cart.length > 0">
@@ -65,21 +66,21 @@ const totalPrice = computed(() =>
                     <div class="card border-0 bg-light mt-4">
                         <div class="card-body p-4">
                             <div class="d-flex justify-content-between align-items-center mb-3">
-                                <span class="text-secondary">Total</span>
-                                <strong class="fs-3 text-primary">€{{ totalPrice.toFixed(2) }}</strong>
+                                <span class="text-secondary">{{ t('total') }}</span>
+                                <strong class="fs-3 text-primary">{{ formatPrice(totalPrice) }}</strong>
                             </div>
                             <div class="d-flex flex-wrap justify-content-end gap-2">
                                 <button class="btn btn-outline-danger" @click="emptyCart">
-                                    Empty Cart
+                                    {{ t('empty') }}
                                 </button>
                                 <button v-if="loggedIn" class="btn btn-primary" @click="placeOrder">
-                                    Place Order
+                                    {{ t('placeOrder') }}
                                 </button>
                                 <div v-else
                                     class="alert alert-primary d-flex flex-wrap align-items-center justify-content-between gap-2 w-100 mb-0"
                                     role="status">
-                                    <span>Log in to place your order.</span>
-                                    <RouterLink class="btn btn-sm btn-outline-primary" to="/login">Log in</RouterLink>
+                                    <span>{{ t('loginToOrder') }}</span>
+                                    <RouterLink class="btn btn-sm btn-outline-primary" to="/login">{{ t('login') }}</RouterLink>
                                 </div>
                             </div>
                         </div>
@@ -89,8 +90,8 @@ const totalPrice = computed(() =>
                 <div v-else
                     class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-3"
                     role="status">
-                    <span>Your cart is empty.</span>
-                    <RouterLink class="btn btn-primary" to="/">Browse fish</RouterLink>
+                    <span>{{ t('emptyCart') }}</span>
+                    <RouterLink class="btn btn-primary" to="/">{{ t('browseFish') }}</RouterLink>
                 </div>
             </section>
         </div>

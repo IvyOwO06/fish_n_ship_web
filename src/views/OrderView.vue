@@ -2,9 +2,11 @@
 import { ref, onMounted } from 'vue'
 import OrderCard from '@/components/OrderCard.vue'
 import { useCart } from '@/composables/useCart'
+import { useLocale } from '@/composables/useLocale'
 
 const fishes = ref([])
 const { addToCart } = useCart()
+const { t } = useLocale()
 
 onMounted(async () => {
     const response = await fetch('http://localhost/FishNShip-h3/api/fish')
@@ -25,7 +27,7 @@ onMounted(async () => {
     <main class="container py-4">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
             <OrderCard v-for="fish in fishes" :key="fish.id" :id="fish.id" :name="fish.name" :price="fish.price"
-                :sold-out="fish.soldOut"
+                :sold-out="fish.soldOut" :add-to-cart-label="t('addToCart')" :sold-out-label="t('soldOut')"
                 @add-to-cart="addToCart" />
         </div>
     </main>
