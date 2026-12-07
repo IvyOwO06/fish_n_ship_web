@@ -7,7 +7,7 @@ import { useLocale } from './composables/useLocale'
 
 const { loggedIn, user } = useAuth()
 const { locale, setLocale, t, formatPrice } = useLocale()
-const { cart, cartOpen, cartNotice, clearCart, closeCart } = useCart()
+const { cart, cartOpen, cartNotice, clearCart, closeCart, updateQuantity } = useCart()
 const cartQuantity = computed(() =>
   cart.value.reduce((sum, item) => sum + Number(item.quantity || 1), 0),
 )
@@ -86,6 +86,13 @@ onUnmounted(() => window.removeEventListener('keydown', closeCartOnEscape))
               <div>
                 <h3 class="h6 mb-1">{{ item.name }}</h3>
                 <p class="small text-secondary mb-0">{{ item.quantity }} × {{ formatPrice(item.price) }}</p>
+                <div class="d-flex align-items-center gap-2 mt-2">
+                  <button class="btn btn-outline-secondary btn-sm quantity-button" type="button"
+                    :aria-label="`${t('decreaseQuantity')} ${item.name}`" @click="updateQuantity(item.id, -1)">−</button>
+                  <span class="quantity-value" aria-live="polite">{{ item.quantity }}</span>
+                  <button class="btn btn-outline-secondary btn-sm quantity-button" type="button"
+                    :aria-label="`${t('increaseQuantity')} ${item.name}`" @click="updateQuantity(item.id, 1)">+</button>
+                </div>
               </div>
               <strong>{{ formatPrice(Number(item.price) * Number(item.quantity)) }}</strong>
             </div>
@@ -111,5 +118,18 @@ onUnmounted(() => window.removeEventListener('keydown', closeCartOnEscape))
 <style scoped>
 .language-select {
   width: 132px;
+}
+
+.quantity-button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.quantity-value {
+  min-width: 1.5rem;
+  text-align: center;
 }
 </style>

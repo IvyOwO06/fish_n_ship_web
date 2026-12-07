@@ -45,6 +45,17 @@ function addToCart(fish) {
   }, 2800)
 }
 
+function updateQuantity(fishId, change) {
+  const item = cart.value.find((cartItem) => cartItem.id === fishId)
+  if (!item) return
+
+  item.quantity = Math.max(0, Number(item.quantity || 0) + change)
+  if (item.quantity === 0) {
+    cart.value = cart.value.filter((cartItem) => cartItem.id !== fishId)
+  }
+  saveCart()
+}
+
 function clearCart() {
   cart.value = []
   localStorage.removeItem('cart')
@@ -55,5 +66,5 @@ function closeCart() {
 }
 
 export function useCart() {
-  return { cart, cartOpen, cartNotice, addToCart, clearCart, closeCart }
+  return { cart, cartOpen, cartNotice, addToCart, updateQuantity, clearCart, closeCart }
 }
