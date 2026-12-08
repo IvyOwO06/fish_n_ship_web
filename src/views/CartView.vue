@@ -9,7 +9,7 @@ import { useLocale } from '@/composables/useLocale'
 const router = useRouter()
 const { cart, clearCart, updateQuantity } = useCart()
 const { loggedIn, user } = useAuth()
-const { locale, t, formatPrice } = useLocale()
+const { locale, t, fishName, formatPrice } = useLocale()
 
 function emptyCart() {
     clearCart()
@@ -61,7 +61,7 @@ const totalPrice = computed(() =>
                 </div>
 
                 <template v-if="cart.length > 0">
-                    <CartCard v-for="item in cart" :key="item.id" :name="item.name" :price="item.price"
+                    <CartCard v-for="item in cart" :key="item.id" :name="fishName(item)" :price="item.price"
                         :quantity="item.quantity" @change-quantity="updateQuantity(item.id, $event)" />
 
                     <div class="card border-0 bg-light mt-4">

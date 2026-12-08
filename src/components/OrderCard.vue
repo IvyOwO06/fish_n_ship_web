@@ -5,6 +5,8 @@ const { formatPrice } = useLocale()
 const props = defineProps({
   id: Number,
   name: String,
+  nameNl: String,
+  nameDa: String,
   image: String,
   price: Number,
   soldOut: [Number, String],
@@ -18,6 +20,8 @@ function addToCart() {
   emit('addToCart', {
     id: props.id,
     name: props.name,
+    name_nl: props.nameNl,
+    name_da: props.nameDa,
     price: props.price,
   })
 }

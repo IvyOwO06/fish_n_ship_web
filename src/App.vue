@@ -6,7 +6,7 @@ import { useAuth } from './composables/useAuth'
 import { useLocale } from './composables/useLocale'
 
 const { loggedIn, user } = useAuth()
-const { locale, setLocale, t, formatPrice } = useLocale()
+const { locale, setLocale, t, fishName, formatPrice } = useLocale()
 const { cart, cartOpen, cartNotice, clearCart, closeCart, updateQuantity } = useCart()
 const cartQuantity = computed(() =>
   cart.value.reduce((sum, item) => sum + Number(item.quantity || 1), 0),
@@ -23,7 +23,31 @@ function toggleCart() {
   cartOpen.value = !cartOpen.value
 }
 
-onMounted(() => window.addEventListener('keydown', closeCartOnEscape))
+async function refreshSavedCartNames() {
+  if (!cart.value.some((item) => !item.name_nl || !item.name_da)) return
+
+  try {
+    const response = await fetch('http://localhost/FishNShip-h3/api/fish')
+    if (!response.ok) return
+
+    const data = await response.json()
+    const fishById = new Map(data.fish.map((fish) => [Number(fish.id), fish]))
+    cart.value = cart.value.map((item) => {
+      const fish = fishById.get(Number(item.id))
+      return fish
+        ? { ...item, name: fish.name, name_nl: fish.name_nl, name_da: fish.name_da }
+        : item
+    })
+    localStorage.setItem('cart', JSON.stringify(cart.value))
+  } catch (error) {
+    console.error('Could not refresh saved cart fish names.', error)
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', closeCartOnEscape)
+  refreshSavedCartNames()
+})
 onUnmounted(() => window.removeEventListener('keydown', closeCartOnEscape))
 </script>
 
@@ -84,14 +108,14 @@ onUnmounted(() => window.removeEventListener('keydown', closeCartOnEscape))
             <p v-if="cart.length === 0" class="text-secondary text-center py-4 mb-0">{{ t('emptyCart') }}</p>
             <div v-for="item in cart" :key="item.id" class="d-flex justify-content-between gap-3 py-3 border-bottom">
               <div>
-                <h3 class="h6 mb-1">{{ item.name }}</h3>
+                <h3 class="h6 mb-1">{{ fishName(item) }}</h3>
                 <p class="small text-secondary mb-0">{{ item.quantity }} × {{ formatPrice(item.price) }}</p>
                 <div class="d-flex align-items-center gap-2 mt-2">
                   <button class="btn btn-outline-secondary btn-sm quantity-button" type="button"
-                    :aria-label="`${t('decreaseQuantity')} ${item.name}`" @click="updateQuantity(item.id, -1)">−</button>
+                    :aria-label="`${t('decreaseQuantity')} ${fishName(item)}`" @click="updateQuantity(item.id, -1)">−</button>
                   <span class="quantity-value" aria-live="polite">{{ item.quantity }}</span>
                   <button class="btn btn-outline-secondary btn-sm quantity-button" type="button"
-                    :aria-label="`${t('increaseQuantity')} ${item.name}`" @click="updateQuantity(item.id, 1)">+</button>
+                    :aria-label="`${t('increaseQuantity')} ${fishName(item)}`" @click="updateQuantity(item.id, 1)">+</button>
                 </div>
               </div>
               <strong>{{ formatPrice(Number(item.price) * Number(item.quantity)) }}</strong>

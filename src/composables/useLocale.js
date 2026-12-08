@@ -45,6 +45,11 @@ export function useLocale() {
     function t(key) {
         return messages[locale.value][key] || messages.en[key] || key
     }
+    function fishName(fish, language = locale.value) {
+        if (language === 'nl') return fish.name_nl || fish.name
+        if (language === 'da') return fish.name_da || fish.name
+        return fish.name
+    }
     function formatPrice(euroAmount) {
         const isDanish = locale.value === 'da'
         const amount = Number(euroAmount) * (isDanish ? 7.44 : 1)
@@ -53,7 +58,7 @@ export function useLocale() {
             currency: isDanish ? 'DKK' : 'EUR',
         }).format(amount)
     }
-    return { locale: currentLocale, setLocale, t, formatPrice }
+    return { locale: currentLocale, setLocale, t, fishName, formatPrice }
 }
 
 document.documentElement.lang = locale.value

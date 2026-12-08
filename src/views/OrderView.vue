@@ -6,7 +6,7 @@ import { useLocale } from '@/composables/useLocale'
 
 const fishes = ref([])
 const { addToCart } = useCart()
-const { t } = useLocale()
+const { t, fishName } = useLocale()
 
 onMounted(async () => {
     const response = await fetch('http://localhost/FishNShip-h3/api/fish')
@@ -26,7 +26,8 @@ onMounted(async () => {
 <template>
     <main class="container py-4">
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-            <OrderCard v-for="fish in fishes" :key="fish.id" :id="fish.id" :name="fish.name" :price="fish.price"
+            <OrderCard v-for="fish in fishes" :key="fish.id" :id="fish.id" :name="fishName(fish)"
+                :name-nl="fish.name_nl" :name-da="fish.name_da" :price="fish.price"
                 :sold-out="fish.soldOut" :add-to-cart-label="t('addToCart')" :sold-out-label="t('soldOut')"
                 @add-to-cart="addToCart" />
         </div>
