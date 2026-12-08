@@ -9,7 +9,7 @@ import { useLocale } from '@/composables/useLocale'
 const router = useRouter()
 const { cart, clearCart, updateQuantity } = useCart()
 const { loggedIn, user } = useAuth()
-const { t, formatPrice } = useLocale()
+const { locale, t, formatPrice } = useLocale()
 
 function emptyCart() {
     clearCart()
@@ -29,6 +29,7 @@ async function placeOrder() {
         body: JSON.stringify({
             userId,
             fishes: cart.value,
+            language: locale.value,
         }),
     })
     const result = await response.json()
